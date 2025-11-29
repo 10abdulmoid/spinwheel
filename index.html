@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Spinning Wheel - DataNyx</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Interactive Spinning Wheel</h1>
+            <p class="subtitle">Session-Based Controlled Outcomes</p>
+        </header>
+
+        <div class="session-selector">
+            <h2>Select a Session</h2>
+            <div class="session-buttons">
+                <button class="session-btn active" data-session="edtech">
+                    <span class="icon">🎓</span>
+                    EdTech
+                </button>
+                <button class="session-btn" data-session="medtech">
+                    <span class="icon">🏥</span>
+                    MedTech
+                </button>
+                <button class="session-btn" data-session="agrotech">
+                    <span class="icon">🌾</span>
+                    AgroTech
+                </button>
+                <button class="session-btn" data-session="fintech">
+                    <span class="icon">💰</span>
+                    FinTech
+                </button>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <div class="info-item">
+                <span class="label">Current Session:</span>
+                <span class="value" id="currentSession">EdTech</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Spin:</span>
+                <span class="value" id="spinCount">0 / 15</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Last Result:</span>
+                <span class="value result" id="lastResult">-</span>
+            </div>
+        </div>
+
+        <div class="wheel-container">
+            <div class="wheel-pointer">▼</div>
+            <canvas id="wheelCanvas" width="500" height="500"></canvas>
+            <div class="wheel-center">
+                <div class="spin-text">SPIN</div>
+                <div class="instruction">Click or Press Space</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="spinButton" class="spin-btn">
+                🎯 Spin the Wheel
+            </button>
+            <button id="resetButton" class="reset-btn">
+                🔄 Reset Session
+            </button>
+        </div>
+
+        <div class="history-panel">
+            <h3>Spin History</h3>
+            <div id="historyContainer" class="history-list">
+                <p class="empty-state">No spins yet. Press Space or Click to start!</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>🎡 Press <kbd>Space</kbd> or click the wheel to spin</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
